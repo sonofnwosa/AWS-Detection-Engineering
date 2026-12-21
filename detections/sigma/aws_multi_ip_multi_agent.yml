@@ -1,0 +1,64 @@
+title: AWS IAM User API Call
+id: 7c1d9a52-3b4e-4f60-9a1e-0b2f6c8d1a10
+name: aws_iamuser_call
+status: experimental
+description: Base rule matching any CloudTrail API call made by an IAM user from an IP address (hostnames such as service names are excluded).
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    userIdentity.type: IAMUser
+    sourceIPAddress|re: '^\d+\.\d+\.\d+\.\d+$'
+  condition: selection
+level: informational
+---
+title: IAM User Seen From Many IPs
+id: 7c1d9a52-3b4e-4f60-9a1e-0b2f6c8d1a11
+name: aws_iamuser_many_ips
+status: experimental
+description: One IAM user made calls from 3 or more distinct IP addresses within 15 minutes. Used by the combined rule below.
+correlation:
+  type: value_count
+  rules:
+    - aws_iamuser_call
+  group-by:
+    - userIdentity.arn
+  timespan: 15m
+  condition:
+    field: sourceIPAddress
+    gte: 3
+level: informational
+---
+title: IAM User Seen With Many User Agents
+id: 7c1d9a52-3b4e-4f60-9a1e-0b2f6c8d1a12
+name: aws_iamuser_many_agents
+status: experimental
+description: One IAM user made calls with 3 or more distinct user agents within 15 minutes. Used by the combined rule below.
+correlation:
+  type: value_count
+  rules:
+    - aws_iamuser_call
+  group-by:
+    - userIdentity.arn
+  timespan: 15m
+  condition:
+    field: userAgent
+    gte: 3
+level: informational
+---
+title: IAM User From Many IPs And Tools Within Minutes
+id: 7c1d9a52-3b4e-4f60-9a1e-0b2f6c8d1a13
+status: experimental
+description: An IAM user was seen from 3 or more IP addresses and 3 or more user agents within 15 minutes. Experimental; thresholds were chosen from one dataset and the benign margin is one user agent.
+tags:
+  - attack.t1078.004
+correlation:
+  type: temporal
+  rules:
+    - aws_iamuser_many_ips
+    - aws_iamuser_many_agents
+  group-by:
+    - userIdentity.arn
+  timespan: 15m
+level: medium

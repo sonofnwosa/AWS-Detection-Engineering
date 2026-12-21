@@ -1,0 +1,6 @@
+index=botsv3 sourcetype=aws:cloudtrail earliest=0 userIdentity.type=IAMUser
+| where match(sourceIPAddress,"^\d+\.\d+\.\d+\.\d+$")
+| eval agent=trim(userAgent,"[]")
+| bin _time span=15m
+| stats count, dc(sourceIPAddress) as distinct_ips, dc(agent) as distinct_agents, values(sourceIPAddress) as src_ips, values(agent) as agents by userIdentity.arn, _time
+| where distinct_ips>=3 AND distinct_agents>=3
