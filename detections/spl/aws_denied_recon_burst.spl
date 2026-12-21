@@ -1,0 +1,4 @@
+index=botsv3 sourcetype=aws:cloudtrail earliest=0 (errorCode="*AccessDenied*" OR errorCode="*UnauthorizedOperation*") NOT eventName=RunInstances
+| bin _time span=15m
+| stats count as denied_calls, dc(eventName) as distinct_actions, values(eventName) as actions, values(sourceIPAddress) as src_ips by userIdentity.arn, _time
+| where distinct_actions >= 3

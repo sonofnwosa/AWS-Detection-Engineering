@@ -1,0 +1,38 @@
+title: AWS Permission Denied Call
+id: 7c1d9a52-3b4e-4f60-9a1e-0b2f6c8d1a03
+name: aws_permission_denied
+status: experimental
+description: Base rule matching an AWS API call denied for permission reasons (AccessDenied or UnauthorizedOperation). RunInstances is excluded because the RunInstances failure burst rule covers it. Used by the correlation rule that looks for denied reconnaissance across many actions.
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    errorCode|contains:
+      - AccessDenied
+      - UnauthorizedOperation
+  filter_runinstances:
+    eventName: RunInstances
+  condition: selection and not filter_runinstances
+level: low
+---
+title: AWS Denied Reconnaissance Across Multiple Actions
+id: 7c1d9a52-3b4e-4f60-9a1e-0b2f6c8d1a04
+status: experimental
+description: One identity was denied on 3 or more different AWS API actions within 15 minutes. Possible discovery with stolen or over-probed credentials.
+tags:
+  - attack.discovery
+  - attack.t1526
+  - attack.initial-access
+  - attack.t1078
+correlation:
+  type: value_count
+  rules:
+    - aws_permission_denied
+  group-by:
+    - userIdentity.arn
+  timespan: 15m
+  condition:
+    field: eventName
+    gte: 3
+level: high
