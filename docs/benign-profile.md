@@ -1,36 +1,20 @@
 \# Benign Activity Profile (BOTS v3 CloudTrail)
 
-
-
 Dataset: `index=botsv3 sourcetype=aws:cloudtrail`, 6,571 events, 17 identities, single day (2018-08-20).
-
-
 
 \## Identities by volume and failure rate
 
 | Identity | Events | Distinct actions | Failures | Failure % |
-
 |---|---|---|---|---|
-
 | user/splunk\_access | 4,091 | 36 | 351 | 8.6 |
-
 | user/web\_admin | 646 | 13 | 629 | 97.4 |
-
 | user/bstoll | 615 | 64 | 60 | 9.8 |
-
 | role/AutoScaling | 279 | 14 | 0 | 0.0 |
-
 | role/AWSConfig-Describe | 148 | 36 | 26 | 17.6 |
-
 | role/configLambdaExecution | 79 | 1 | 0 | 0.0 |
-
 | user/btun | 73 | 20 | 0 | 0.0 |
-
 | splunk\_lambda roles (5) | 22-72 each | 1-2 | 0 | 0.0 |
-
 | Others (4 roles, 1-11 events) | small | 1-4 | 0-1 | n/a |
-
-
 
 \## Key observations
 
