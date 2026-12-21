@@ -1,0 +1,47 @@
+title: AWS GetSessionToken Call by IAM User
+id: 7c1d9a52-3b4e-4f60-9a1e-0b2f6c8d1a07
+name: aws_get_session_token
+status: experimental
+description: Base rule matching an IAM user calling GetSessionToken, which mints temporary credentials. Rare in the lab data (one event in 6,571) but used legitimately for MFA sessions in some environments.
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: sts.amazonaws.com
+    eventName: GetSessionToken
+    userIdentity.type: IAMUser
+  condition: selection
+level: low
+---
+title: AWS GetCallerIdentity Using a Temporary Key
+id: 7c1d9a52-3b4e-4f60-9a1e-0b2f6c8d1a08
+name: aws_get_caller_identity_temp_key
+status: experimental
+description: Base rule matching GetCallerIdentity made with a temporary access key (ASIA prefix). Alone this is noisy; it is only used inside the correlation rule.
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: sts.amazonaws.com
+    eventName: GetCallerIdentity
+    userIdentity.accessKeyId|startswith: ASIA
+  condition: selection
+level: informational
+---
+title: AWS Temporary Credentials Minted and Immediately Validated
+id: 7c1d9a52-3b4e-4f60-9a1e-0b2f6c8d1a09
+status: experimental
+description: An IAM user minted temporary credentials with GetSessionToken and the same identity then called GetCallerIdentity with a temporary key within 5 minutes. Possible credential validation by someone who has taken over a key.
+tags:
+  - attack.t1078.004
+correlation:
+  type: temporal_ordered
+  rules:
+    - aws_get_session_token
+    - aws_get_caller_identity_temp_key
+  group-by:
+    - userIdentity.arn
+  timespan: 5m
+level: medium

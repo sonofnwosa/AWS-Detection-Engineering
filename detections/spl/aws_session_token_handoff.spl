@@ -1,0 +1,5 @@
+index=botsv3 sourcetype=aws:cloudtrail earliest=0 eventSource="sts.amazonaws.com" eventName IN (GetSessionToken, GetCallerIdentity)
+| eval key_type=if(like('userIdentity.accessKeyId',"ASIA%"),"temporary","long_term")
+| bin _time span=5m
+| stats count(eval(eventName="GetSessionToken" AND 'userIdentity.type'="IAMUser")) as tokens_minted, count(eval(eventName="GetCallerIdentity" AND key_type="temporary")) as temp_key_checks, dc(sourceIPAddress) as distinct_ips, values(sourceIPAddress) as src_ips, values(userIdentity.accessKeyId) as access_keys by userIdentity.arn, _time
+| where tokens_minted>=1 AND temp_key_checks>=1 AND distinct_ips>=2
