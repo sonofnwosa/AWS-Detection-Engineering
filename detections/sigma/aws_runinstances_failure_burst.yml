@@ -1,0 +1,33 @@
+title: AWS RunInstances Failed Call
+id: 7c1d9a52-3b4e-4f60-9a1e-0b2f6c8d1a01
+name: aws_runinstances_failed
+status: experimental
+description: Base rule matching a failed EC2 RunInstances call in CloudTrail. Used by the correlation rule that alerts on bursts of failures.
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: ec2.amazonaws.com
+    eventName: RunInstances
+    errorCode|exists: true
+  condition: selection
+level: low
+---
+title: AWS RunInstances Failure Burst
+id: 7c1d9a52-3b4e-4f60-9a1e-0b2f6c8d1a02
+status: experimental
+description: One identity produced 10 or more failed RunInstances calls within 5 minutes. Possible resource hijacking with stolen credentials.
+tags:
+  - attack.impact
+  - attack.t1496
+correlation:
+  type: event_count
+  rules:
+    - aws_runinstances_failed
+  group-by:
+    - userIdentity.arn
+  timespan: 5m
+  condition:
+    gte: 10
+level: high
