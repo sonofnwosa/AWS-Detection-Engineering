@@ -1,0 +1,4 @@
+index=botsv3 sourcetype=aws:cloudtrail earliest=0 eventSource="iam.amazonaws.com" (eventName IN ("Create*", "Delete*", "Update*", "Attach*", "Detach*", "Put*", "Add*", "Remove*", "Enable*", "Deactivate*", "Change*", "Reset*", "Set*", "Upload*"))
+| bin _time span=5m
+| stats count as write_calls, dc(eventName) as distinct_writes, values(eventName) as actions, values(errorCode) as errors, values(sourceIPAddress) as src_ips by userIdentity.arn, _time
+| where distinct_writes >= 2

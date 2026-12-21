@@ -1,0 +1,48 @@
+title: AWS IAM Write Call
+id: 7c1d9a52-3b4e-4f60-9a1e-0b2f6c8d1a05
+name: aws_iam_write_call
+status: experimental
+description: Base rule matching IAM API calls that change identities, credentials or permissions (Create, Delete, Update, Attach, Detach, Put, Add, Remove, Enable, Deactivate, Change, Reset, Set, Upload). Read-only Get and List calls are excluded because they are common in benign monitoring. Successful and failed calls both match.
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: iam.amazonaws.com
+    eventName|startswith:
+      - Create
+      - Delete
+      - Update
+      - Attach
+      - Detach
+      - Put
+      - Add
+      - Remove
+      - Enable
+      - Deactivate
+      - Change
+      - Reset
+      - Set
+      - Upload
+  condition: selection
+level: low
+---
+title: AWS IAM Account or Credential Manipulation Burst
+id: 7c1d9a52-3b4e-4f60-9a1e-0b2f6c8d1a06
+status: experimental
+description: One identity made 2 or more different IAM write calls within 5 minutes. Possible persistence or account creation with stolen credentials. Failed attempts count.
+tags:
+  - attack.persistence
+  - attack.t1136.003
+  - attack.t1098
+correlation:
+  type: value_count
+  rules:
+    - aws_iam_write_call
+  group-by:
+    - userIdentity.arn
+  timespan: 5m
+  condition:
+    field: eventName
+    gte: 2
+level: high
