@@ -1,24 +1,24 @@
-\# F6: Leaked access key exposure (detection gap)
+# F6: Leaked access key exposure (detection gap)
 
 
 
-\## What happened
+## What happened
 
-\- An AWS Support notice arrived at 09:16:55 UTC saying an access key and secret were publicly available in a GitHub repository (file aws\_credentials.bak), per the hunt notes. The matching email event is in stream:smtp.
+\- An AWS Support notice arrived at 09:16:55 UTC saying an access key and secret were publicly available in a GitHub repository (file aws_credentials.bak), per the hunt notes. The matching email event is in stream:smtp.
 
-\- The key belongs to user/web\_admin, which appears in the 09:08:02 IAM inventory snapshot (aws:description) before the attack.
+\- The key belongs to user/web_admin, which appears in the 09:08:02 IAM inventory snapshot (aws:description) before the attack.
 
 \- The key had not been used before the attack (per hunt notes; not re-verified here).
 
 
 
-\## ATT\&CK mapping
+## ATT&CK mapping
 
 \- T1552.001, Credentials In Files (root cause)
 
 
 
-\## Why this is not a SIEM detection rule
+## Why this is not a SIEM detection rule
 
 1\. The exposure happened on GitHub, outside the logs collected in this lab.
 
@@ -28,19 +28,19 @@
 
 
 
-\## What detects or limits the impact instead
+## What detects or limits the impact instead
 
 \- Detection after misuse: the RunInstances failure burst, denied reconnaissance, IAM write burst and session-token hand-off rules in this repository, all of which fire on the attacker's API activity.
 
 \- Prevention: secret scanning and push protection on repositories, never committing credential files, and blocking backup extensions such as .bak.
 
-\- Blast radius: least-privilege permissions for service users (all of web\_admin's privileged calls were denied, which limited the damage), MFA for sensitive actions, short-lived credentials instead of long-term keys.
+\- Blast radius: least-privilege permissions for service users (all of web_admin's privileged calls were denied, which limited the damage), MFA for sensitive actions, short-lived credentials instead of long-term keys.
 
-\- Response: rotate or deactivate any exposed key immediately; the aws\_ir containment sequence in this data took until 09:36:12 to deactivate the key, 20 minutes after the first attack call.
+\- Response: rotate or deactivate any exposed key immediately; the aws_ir containment sequence in this data took until 09:36:12 to deactivate the key, 20 minutes after the first attack call.
 
 
 
-\## Limitations
+## Limitations
 
 \- Based on one day of data and one incident
 
