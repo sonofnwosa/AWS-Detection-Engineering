@@ -1,0 +1,16 @@
+title: AWS Incident Response Tool Run Against a Compromised Access Key
+id: 7c1d9a52-3b4e-4f60-9a1e-0b2f6c8d1a16
+status: experimental
+description: The aws_ir tool was run with the key-compromise command, which disables an access key during incident response. Informational only. It marks the start of containment activity on a host and is not an attack. Observed three times in the lab data.
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    CommandLine|contains|all:
+      - aws_ir
+      - key-compromise
+  condition: selection
+falsepositives:
+  - Authorized incident response and response drills
+level: informational

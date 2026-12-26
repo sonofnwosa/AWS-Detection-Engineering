@@ -1,0 +1,51 @@
+title: AWS Console Sign-in Without MFA
+id: 7c1d9a52-3b4e-4f60-9a1e-0b2f6c8d1a14
+status: experimental
+description: A successful AWS console sign-in by an IAM user without multi-factor authentication. This is a policy and hygiene detection, not an attack detection. In the lab data every console sign-in (4, all by one admin) matches it.
+tags:
+  - attack.t1078.004
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: signin.amazonaws.com
+    eventName: ConsoleLogin
+    userIdentity.type: IAMUser
+    responseElements.ConsoleLogin: Success
+    additionalEventData.MFAUsed: 'No'
+  condition: selection
+level: low
+---
+title: AWS IAM Change From Console Session Without MFA
+id: 7c1d9a52-3b4e-4f60-9a1e-0b2f6c8d1a15
+status: experimental
+description: An IAM write call made through the AWS console by an IAM user whose session was not authenticated with MFA. Policy and hygiene detection. In the lab data the only match is the administrator's own key deactivation during incident response.
+tags:
+  - attack.t1098
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: iam.amazonaws.com
+    eventName|startswith:
+      - Create
+      - Delete
+      - Update
+      - Attach
+      - Detach
+      - Put
+      - Add
+      - Remove
+      - Enable
+      - Deactivate
+      - Change
+      - Reset
+      - Set
+      - Upload
+    userIdentity.type: IAMUser
+    userAgent: signin.amazonaws.com
+    userIdentity.sessionContext.attributes.mfaAuthenticated: 'false'
+  condition: selection
+level: medium

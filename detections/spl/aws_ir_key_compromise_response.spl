@@ -1,0 +1,2 @@
+index=botsv3 sourcetype=osquery:results earliest=0 name="pack_process-monitoring_proc_events" columns.cmdline="*aws_ir*" columns.cmdline="*key-compromise*"
+| table _time host columns.cmdline columns.uid

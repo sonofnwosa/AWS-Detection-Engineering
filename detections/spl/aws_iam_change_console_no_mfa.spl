@@ -1,0 +1,2 @@
+index=botsv3 sourcetype=aws:cloudtrail earliest=0 eventSource="iam.amazonaws.com" userIdentity.type=IAMUser userAgent="signin.amazonaws.com" userIdentity.sessionContext.attributes.mfaAuthenticated=false (eventName IN ("Create*", "Delete*", "Update*", "Attach*", "Detach*", "Put*", "Add*", "Remove*", "Enable*", "Deactivate*", "Change*", "Reset*", "Set*", "Upload*"))
+| table _time userIdentity.arn eventName requestParameters.status sourceIPAddress errorCode

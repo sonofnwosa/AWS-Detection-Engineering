@@ -1,0 +1,2 @@
+index=botsv3 sourcetype=aws:cloudtrail earliest=0 eventName=ConsoleLogin responseElements.ConsoleLogin=Success additionalEventData.MFAUsed=No
+| table _time userIdentity.arn sourceIPAddress userAgent additionalEventData.MFAUsed
