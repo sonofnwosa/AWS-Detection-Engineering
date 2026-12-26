@@ -2,7 +2,7 @@
 
 
 
-\- Purpose: enforce MFA on console users. This is not an attack detection, because the attacker in this dataset (web\_admin) never used the console.
+- Purpose: enforce MFA on console users. This is not an attack detection, because the attacker in this dataset (web\_admin) never used the console.
 
 \- Rule 1: successful ConsoleLogin by an IAM user with MFAUsed = No. SPL result: 4 matches, all user/bstoll (09:35:27 from 157.97.121.132; 13:57:22, 14:06:36 and 15:04:44 from 107.77.212.175).
 
