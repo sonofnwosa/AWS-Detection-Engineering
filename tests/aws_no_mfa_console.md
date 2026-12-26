@@ -1,4 +1,4 @@
-\# Test notes: Console activity without MFA (policy detections)
+# Test notes: Console activity without MFA (policy detections)
 
 
 
