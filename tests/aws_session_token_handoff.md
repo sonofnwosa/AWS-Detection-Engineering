@@ -12,5 +12,5 @@
 
 \- Limitations: no benign baseline for GetSessionToken; legitimate MFA sessions would match the Sigma version; fixed 5-minute bins
 
-\- ATT\&CK: T1078.004 (Valid Accounts: Cloud Accounts). T1550 to be verified before use
+\- ATT\&CK: T1078.004 (Valid Accounts: Cloud Accounts), T1550.001 (Use Alternate Authentication Material: Application Access Token). MITRE's AWS example for T1550.001 uses GetFederationToken rather than GetSessionToken, so the mapping is to the same behavior class (minting a temporary token from a stolen key), not the identical API call.
 
