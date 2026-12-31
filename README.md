@@ -94,9 +94,9 @@ tests/              test notes and false-positive measurements per rule
 
 ## Reproduce a test
 
-1\. Run the SPL from `detections/spl/` in Splunk and compare with the numbers in the matching file in `tests/`.
+1. Run the SPL from `detections/spl/` in Splunk and compare with the numbers in the matching file in `tests/`.
 
-2\. Validate and convert the Sigma rule:
+2. Validate and convert the Sigma rule:
 
   ```
 
@@ -108,7 +108,7 @@ tests/              test notes and false-positive measurements per rule
 
   The converter does not add an index, sourcetype or `earliest=0`. Add `index=botsv3 sourcetype=aws:cloudtrail earliest=0` before running the result, and run multiple converted queries one at a time.
 
-3\. For the osquery rule, use the pipeline:
+3. For the osquery rule, use the pipeline:
 
   ```
 
