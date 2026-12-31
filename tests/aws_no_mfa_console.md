@@ -16,5 +16,5 @@
 
 - Limitations: every console sign-in in the data lacks MFA; a real deployment would alert on administrators and privileged roles only, and would suppress known break-glass accounts.
 
-\- ATT\&CK: T1078.004 (Rule 1), T1098 (Rule 2), both as policy mappings
+- ATT\&CK: T1078.004 (Rule 1), T1098 (Rule 2), both as policy mappings
 
