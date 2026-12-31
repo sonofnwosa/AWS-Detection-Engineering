@@ -72,13 +72,13 @@ tests/              test notes and false-positive measurements per rule
 
 ## Lab setup
 
-\- Splunk Enterprise in Docker on Windows 11, 16 GB RAM, WSL memory capped at 6 GB, 2 CPU cores. Searches are slow, so queries filter on index and sourcetype first.
+- Splunk Enterprise in Docker on Windows 11, 16 GB RAM, WSL memory capped at 6 GB, 2 CPU cores. Searches are slow, so queries filter on index and sourcetype first.
 
-\- Dataset: BOTS v3 loaded as `index=botsv3` (about 1.9 million events, 107 sourcetypes). All events are from 2018-08-20, so searches need `earliest=0`.
+- Dataset: BOTS v3 loaded as `index=botsv3` (about 1.9 million events, 107 sourcetypes). All events are from 2018-08-20, so searches need `earliest=0`.
 
-\- Rules use `aws:cloudtrail` (6,571 events, 17 identities), `osquery:results`, `stream:smtp` and `aws:description`.
+- Rules use `aws:cloudtrail` (6,571 events, 17 identities), `osquery:results`, `stream:smtp` and `aws:description`.
 
-\- Python 3.13 with `sigma-cli` and the Splunk backend:
+- Python 3.13 with `sigma-cli` and the Splunk backend:
 
  ```
 
@@ -88,7 +88,7 @@ tests/              test notes and false-positive measurements per rule
 
  ```
 
-\- Everything is free and runs locally; no cloud account is used.
+- Everything is free and runs locally; no cloud account is used.
 
 
 
@@ -122,49 +122,49 @@ tests/              test notes and false-positive measurements per rule
 
 ## Engineering notes: what testing showed
 
-\- **Error type matters more than failure rate.** Counting failures flags the attacker, but counting different failed actions without filtering for permission errors fires 10 times on benign identities (S3 "not configured" errors). Filtering to AccessDenied and UnauthorizedOperation removed all of them.
+- **Error type matters more than failure rate.** Counting failures flags the attacker, but counting different failed actions without filtering for permission errors fires 10 times on benign identities (S3 "not configured" errors). Filtering to AccessDenied and UnauthorizedOperation removed all of them.
 
-\- **One signal was not enough for the multi-IP rule.** One benign user reached 7 IPs in a 15-minute window, more than the attacker's 4. Requiring several user agents as well separated them, but with a margin of one, so the rule is labelled experimental.
+- **One signal was not enough for the multi-IP rule.** One benign user reached 7 IPs in a 15-minute window, more than the attacker's 4. Requiring several user agents as well separated them, but with a margin of one, so the rule is labelled experimental.
 
-\- **User-agent counts needed cleaning.** The same agent appears with and without square brackets, which inflated the count from 4 to 5. The SPL normalizes it; Sigma cannot.
+- **User-agent counts needed cleaning.** The same agent appears with and without square brackets, which inflated the count from 4 to 5. The SPL normalizes it; Sigma cannot.
 
-\- **Sigma and the Splunk backend disagree in places.** Chained correlations are converted into a `multisearch` query that Splunk rejects, so the SPL files are the reference implementations, and some refinements (such as comparing IP addresses) exist only in SPL.
+- **Sigma and the Splunk backend disagree in places.** Chained correlations are converted into a `multisearch` query that Splunk rejects, so the SPL files are the reference implementations, and some refinements (such as comparing IP addresses) exist only in SPL.
 
-\- **The MFA rules do not detect this attack.** The attacker used API keys, never the console, and no user in the data ever signs in with MFA. They are policy rules, and the tests show they fire only on the defender.
+- **The MFA rules do not detect this attack.** The attacker used API keys, never the console, and no user in the data ever signs in with MFA. They are policy rules, and the tests show they fire only on the defender.
 
-\- **A converted rule can silently return nothing.** Every converted query was run and compared with the hand-written SPL, including time range and field values.
+- **A converted rule can silently return nothing.** Every converted query was run and compared with the hand-written SPL, including time range and field values.
 
 
 
 ## Not built, and why
 
-\- **New-IP / new-user-agent baseline rule:** needs per-identity history; the data covers one day.
+- **New-IP / new-user-agent baseline rule:** needs per-identity history; the data covers one day.
 
-\- **Email alert for the leaked key (F6):** the notice arrives about 43 seconds after the first attack call, exposes no sender or subject fields, and the exposure happened on GitHub outside these logs. See [docs/f6-leaked-key-detection-gap.md](docs/f6-leaked-key-detection-gap.md).
+- **Email alert for the leaked key (F6):** the notice arrives about 43 seconds after the first attack call, exposes no sender or subject fields, and the exposure happened on GitHub outside these logs. See [docs/f6-leaked-key-detection-gap.md](docs/f6-leaked-key-detection-gap.md).
 
 
 
 ## Limitations
 
-\- One day of data from one account. Thresholds are untested against real operational noise.
+- One day of data from one account. Thresholds are untested against real operational noise.
 
-\- Most thresholds were chosen after seeing the single attack, so they are tuned to it.
+- Most thresholds were chosen after seeing the single attack, so they are tuned to it.
 
-\- Several benign margins are thin (one event or one user agent).
+- Several benign margins are thin (one event or one user agent).
 
-\- Fixed time bins can split an attack that straddles a bin boundary; a sliding window would be better in production.
+- Fixed time bins can split an attack that straddles a bin boundary; a sliding window would be better in production.
 
-\- Source-IP evidence is weak: reputation data postdates 2018, and no normal baseline exists for the compromised user.
+- Source-IP evidence is weak: reputation data postdates 2018, and no normal baseline exists for the compromised user.
 
-\- Rule levels are suggestions; a real deployment would tune them to its own environment.
+- Rule levels are suggestions; a real deployment would tune them to its own environment.
 
 
 
 ## Possible next steps
 
-\- Replace fixed bins with sliding windows.
+- Replace fixed bins with sliding windows.
 
-\- Test against more datasets and other AWS accounts.
+- Test against more datasets and other AWS accounts.
 
-\- Add a data-source check for CloudTrail and osquery log coverage.
+- Add a data-source check for CloudTrail and osquery log coverage.
 
