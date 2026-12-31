@@ -22,15 +22,15 @@ All rules were tested against index=botsv3 (BOTS v3, one day: 2018-08-20) in a l
 
 ## Not built, and why
 
-\- New-IP or new-user-agent baseline rule (F5): needs a per-identity history; the dataset covers one day
+- New-IP or new-user-agent baseline rule (F5): needs a per-identity history; the dataset covers one day
 
-\- Email-based leaked-key alert (F6): lagging indicator (arrives about 43 seconds after the first attack call), and the email exposes no sender or subject fields, only free text in content{}
+- Email-based leaked-key alert (F6): lagging indicator (arrives about 43 seconds after the first attack call), and the email exposes no sender or subject fields, only free text in content{}
 
 
 
 ## Known limits
 
-\- One day of data, so thresholds are untested against real operational noise
+- One day of data, so thresholds are untested against real operational noise
 
-\- Several rules rely on fixed time bins, which can split an event at a bin boundary
+- Several rules rely on fixed time bins, which can split an event at a bin boundary
 
