@@ -18,19 +18,19 @@ Dataset: `index=botsv3 sourcetype=aws:cloudtrail`, 6,571 events, 17 identities, 
 
 ## Key observations
 
-\- Highest benign failure rate with meaningful volume: 17.6% (AWSConfig-Describe).
+- Highest benign failure rate with meaningful volume: 17.6% (AWSConfig-Describe).
 
-\- One identity with 1 event and 100% failures: failure-percentage rules need a minimum event count.
+- One identity with 1 event and 100% failures: failure-percentage rules need a minimum event count.
 
-\- RunInstances: 582 total. 576 web_admin (all failed), 6 AutoScaling (all succeeded).
+- RunInstances: 582 total. 576 web_admin (all failed), 6 AutoScaling (all succeeded).
 
-\- CreateUser, CreateAccessKey, DeleteAccessKey, GetSessionToken: 1 event each, web_admin only.
+- CreateUser, CreateAccessKey, DeleteAccessKey, GetSessionToken: 1 event each, web_admin only.
 
-\- GetCallerIdentity: 304 total events, so noisy on its own.
+- GetCallerIdentity: 304 total events, so noisy on its own.
 
-\- DescribeConfigRuleEvaluationStatus: 1,798 events of routine compliance monitoring.
+- DescribeConfigRuleEvaluationStatus: 1,798 events of routine compliance monitoring.
 
-\- splunk_access's 351 failures are all NoSuch* errors (missing bucket/policy configuration) from read-only Get calls: benign. Permission-denied errors (AccessDenied, UnauthorizedOperation) are the signal to alert on.
+- splunk_access's 351 failures are all NoSuch* errors (missing bucket/policy configuration) from read-only Get calls: benign. Permission-denied errors (AccessDenied, UnauthorizedOperation) are the signal to alert on.
 
 
 
